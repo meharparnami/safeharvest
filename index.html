@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HarvestSafe | Smart Farming</title>
+<meta name="description" content="HarvestSafe is a bilingual (English & Hindi) smart farming assistant with crop tracking, live weather, harvest planner, spray PHI safety records, and voice-enabled AI help for every farmer.">
+<meta name="keywords" content="HarvestSafe, smart farming, farm management, crop tracker, harvest planner, spray PHI, weather forecast, AI farm assistant, Hindi farming app, kisan app">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#245c43">
+<meta property="og:title" content="HarvestSafe | Smart Farming">
+<meta property="og:description" content="Bilingual smart farming dashboard with live weather, harvest planner, spray safety records, and voice-first AI help.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+
+<style>
+:root{
+    --green:#245c43;
+    --green2:#347a55;
+    --light:#f3f7f1;
+    --white:#ffffff;
+    --text:#24352b;
+    --muted:#78847b;
+    --border:#e4ebe4;
+    --yellow:#fff4d7;
+    --red:#ffe6e4;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:var(--light);
+    color:var(--text);
+}
+
+.app{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:245px;
+    background:#1e4b36;
+    color:white;
+    padding:25px 18px;
+    position:fixed;
+    top:0;
+    bottom:0;
+    overflow-y:auto;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    margin-bottom:35px;
+}
+
+.logo span{
+    color:#a9e4b8;
+}
+
+.menu-title{
+    color:#b8cdbd;
+    font-size:12px;
+    margin:22px 10px 12px;
+}
+
+.menu-item{
+    padding:13px;
+    margin-bottom:6px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.menu-item:hover,
+.menu-item.active{
+    background:#37684d;
+}
+
+.menu-item.active{
+    font-weight:bold;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:245px;
+    width:calc(100% - 245px);
+    padding:30px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+    gap:15px;
+}
+
+.welcome h1{
+    font-size:28px;
+    margin-bottom:8px;
+}
+
+.welcome p{
+    color:var(--muted);
+}
+
+.top-actions{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+select,button,input{
+    padding:11px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:white;
+}
+
+button{
+    cursor:pointer;
+}
+
+.primary{
+    background:var(--green);
+    color:white;
+    border:none;
+}
+
+.primary:hover{
+    background:var(--green2);
+}
+
+/* CARDS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px;
+}
+
+.stat-icon{
+    font-size:25px;
+    margin-bottom:15px;
+}
+
+.stat-title{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.stat-number{
+    font-size:27px;
+    font-weight:bold;
+    margin-top:8px;
+}
+
+.stat-small{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:7px;
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.section-title h2{
+    font-size:19px;
+}
+
+/* WEATHER */
+
+.weather-card{
+    background:linear-gradient(135deg,#285b43,#44805c);
+    color:white;
+    border-radius:17px;
+    padding:25px;
+}
+
+.weather-main{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.temperature{
+    font-size:45px;
+    font-weight:bold;
+}
+
+.weather-info{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.weather-info div{
+    background:rgba(255,255,255,.13);
+    padding:12px;
+    border-radius:10px;
+}
+
+.weather-info small{
+    display:block;
+    opacity:.8;
+    margin-bottom:6px;
+}
+
+/* CROPS */
+
+.crop-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.crop-card{
+    background:white;
+    padding:20px;
+    border:1px solid var(--border);
+    border-radius:15px;
+}
+
+.crop-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.crop-icon{
+    font-size:35px;
+}
+
+.crop-name{
+    font-weight:bold;
+    font-size:18px;
+}
+
+.crop-meta{
+    color:var(--muted);
+    font-size:13px;
+    margin:12px 0;
+}
+
+.progress{
+    height:8px;
+    background:#e8eee8;
+    border-radius:20px;
+    overflow:hidden;
+    margin:12px 0;
+}
+
+.progress-bar{
+    height:100%;
+    background:#53a16d;
+    border-radius:20px;
+}
+
+.crop-bottom{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+}
+
+/* ALERTS */
+
+.alert{
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:12px;
+    font-size:14px;
+}
+
+.alert-yellow{
+    background:var(--yellow);
+}
+
+.alert-red{
+    background:var(--red);
+}
+
+.alert-green{
+    background:#e4f5e8;
+}
+
+/* TABLE */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:13px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+}
+
+th{
+    color:var(--muted);
+}
+
+.badge{
+    padding:6px 10px;
+    border-radius:20px;
+    background:#e7f4e9;
+    color:#28633d;
+    font-size:12px;
+}
+
+/* PAGES */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:100;
+    padding:15px;
+}
+
+.modal-box{
+    background:white;
+    width:450px;
+    max-width:100%;
+    max-height:90vh;
+    overflow:auto;
+    padding:25px;
+    border-radius:17px;
+}
+
+.modal-box h2{
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:7px;
+    font-size:14px;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+}
+
+.close{
+    float:right;
+    border:none;
+    background:none;
+    font-size:23px;
+}
+
+.empty{
+    padding:30px;
+    text-align:center;
+    color:var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:750px){
+
+    .sidebar{
+        width:70px;
+        padding:15px 8px;
+    }
+
+    .logo{
+        font-size:17px;
+        text-align:center;
+    }
+
+    .logo span{
+        display:none;
+    }
+
+    .menu-title{
+        display:none;
+    }
+
+    .menu-item{
+        font-size:20px;
+        text-align:center;
+        padding:13px 5px;
+    }
+
+    .menu-item .menu-label{
+        display:none;
+    }
+
+    .main{
+        margin-left:70px;
+        width:calc(100% - 70px);
+        padding:15px;
+    }
+
+    .topbar{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .crop-list{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        gap:10px;
+    }
+
+    .card{
+        padding:15px;
+    }
+
+    .stat-number{
+        font-size:22px;
+    }
+
+    table{
+        min-width:600px;
+    }
+
+    .table-wrapper{
+        overflow-x:auto;
+    }
+}
+
+/* AI ASSISTANT */
+
+.ai-fab{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:90;
+    background:var(--green);
+    color:white;
+    border:none;
+    border-radius:999px;
+    padding:14px 20px;
+    font-size:16px;
+    font-weight:bold;
+    box-shadow:0 8px 22px rgba(30,75,54,.28);
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.ai-fab:hover{
+    background:var(--green2);
+}
+
+.ai-voice-bar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    justify-content:space-between;
+    background:#e9f4ec;
+    border:1px solid #cbe3d1;
+    border-radius:14px;
+    padding:14px 16px;
+    margin-bottom:18px;
+}
+
+.ai-mic-btn{
+    background:var(--green);
+    color:white;
+    border:none;
+    border-radius:12px;
+    padding:13px 20px;
+    font-size:16px;
+    font-weight:bold;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+}
+
+.ai-mic-btn.listening{
+    background:#c6392d;
+}
+
+.ai-quick-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.ai-quick-btn{
+    text-align:left;
+    background:#f9fcf9;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:14px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    font-size:14px;
+    font-weight:bold;
+    color:var(--text);
+    transition:.15s;
+}
+
+.ai-quick-btn:hover{
+    background:#ebf6ee;
+    border-color:#98c7a7;
+}
+
+.ai-quick-emoji{
+    font-size:26px;
+    line-height:1;
+}
+
+.ai-chat-box{
+    background:#f8fbf8;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px;
+    min-height:260px;
+    max-height:420px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:14px;
+}
+
+.ai-msg{
+    max-width:88%;
+    padding:13px 15px;
+    border-radius:14px;
+    font-size:15px;
+    line-height:1.5;
+}
+
+.ai-msg.bot{
+    align-self:flex-start;
+    background:white;
+    border:1px solid var(--border);
+}
+
+.ai-msg.user{
+    align-self:flex-end;
+    background:var(--green);
+    color:white;
+}
+
+.ai-msg-actions{
+    margin-top:10px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.ai-chip{
+    padding:8px 12px;
+    font-size:13px;
+    border-radius:999px;
+    background:#edf6ef;
+    border:1px solid #c9e2cf;
+    color:var(--green);
+    font-weight:bold;
+}
+
+.ai-chip:hover{
+    background:#dff0e3;
+}
+
+.ai-input-row{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.ai-input-row input{
+    flex:1;
+    font-size:15px;
+    padding:13px;
+}
+
+.ai-settings{
+    margin-top:16px;
+    border-top:1px solid var(--border);
+    padding-top:14px;
+    font-size:13px;
+    color:var(--muted);
+}
+
+.ai-modal-helper{
+    background:#edf6ef;
+    border:1px solid #cbe3d1;
+    border-radius:12px;
+    padding:11px 13px;
+    margin-bottom:15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    font-size:13px;
+}
+
+@media(max-width:900px){
+    .ai-quick-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .ai-quick-grid{
+        grid-template-columns:1fr;
+    }
+
+    .ai-fab{
+        right:14px;
+        bottom:14px;
+        padding:12px 16px;
+        font-size:14px;
+    }
+
+    .ai-input-row{
+        flex-wrap:wrap;
+    }
+
+    .ai-input-row button{
+        flex:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<div class="logo">🌿 Harvest<span>Safe</span></div>
+
+<div class="menu-title">MENU</div>
+
+<div class="menu-item" id="menuDashboard" title="Dashboard" onclick="showPage('dashboard',this)"><span class="menu-icon">🏠</span> <span class="menu-label" data-i18n="menuDashboard">Dashboard</span></div>
+<div class="menu-item" id="menuCrops" title="My Crops" onclick="showPage('crops',this)"><span class="menu-icon">🌾</span> <span class="menu-label" data-i18n="menuCrops">My Crops</span></div>
+<div class="menu-item" id="menuWeather" title="Weather" onclick="showPage('weather',this)"><span class="menu-icon">🌦️</span> <span class="menu-label" data-i18n="menuWeather">Weather</span></div>
+<div class="menu-item" id="menuHarvest" title="Harvest Planner" onclick="showPage('harvest',this)"><span class="menu-icon">📅</span> <span class="menu-label" data-i18n="menuHarvest">Harvest Planner</span></div>
+<div class="menu-item" id="menuSpray" title="Spray Records" onclick="showPage('spray',this)"><span class="menu-icon">💊</span> <span class="menu-label" data-i18n="menuSpray">Spray Records</span></div>
+<div class="menu-item" id="menuGuide" title="Crop Guide" onclick="showPage('guide',this)"><span class="menu-icon">📚</span> <span class="menu-label" data-i18n="menuGuide">Crop Guide</span></div>
+<div class="menu-item" id="menuAlerts" title="Alerts" onclick="showPage('alerts',this)"><span class="menu-icon">🔔</span> <span class="menu-label" data-i18n="menuAlerts">Alerts</span></div>
+<div class="menu-item" id="menuAi" title="AI Helper" onclick="showPage('ai',this)"><span class="menu-icon">🤖</span> <span class="menu-label" data-i18n="menuAi">AI Helper</span></div>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+<header class="topbar">
+
+<div class="welcome">
+<h1 id="welcome">Good day, Farmer 🌱</h1>
+<p id="subtitle">Here's what's happening on your farm today.</p>
+</div>
+
+<div class="top-actions">
+<select id="language" onchange="changeLanguage()">
+<option value="en">🇬🇧 English</option>
+<option value="hi">🇮🇳 हिंदी</option>
+</select>
+
+<button class="primary" onclick="openCropModal()">＋ Add Crop</button>
+</div>
+
+</header>
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+<div class="stats">
+
+<div class="card">
+<div class="stat-icon">🌾</div>
+<div class="stat-title" data-en="Active Crops" data-hi="सक्रिय फसलें">Active Crops</div>
+<div class="stat-number" id="activeCount">0</div>
+<div class="stat-small">Currently growing</div>
+</div>
+
+<div class="card">
+<div class="stat-icon">📅</div>
+<div class="stat-title">Upcoming Harvest</div>
+<div class="stat-number" id="harvestCount">0</div>
+<div class="stat-small">Crops being tracked</div>
+</div>
+
+<div class="card">
+<div class="stat-icon">🌤️</div>
+<div class="stat-title">Temperature</div>
+<div class="stat-number" id="temperature">--°C</div>
+<div class="stat-small" id="weatherDescription">Loading weather</div>
+</div>
+
+<div class="card">
+<div class="stat-icon">⚠️</div>
+<div class="stat-title">Weather Alerts</div>
+<div class="stat-number" id="alertCount">0</div>
+<div class="stat-small">Potential risks</div>
+</div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="section-title">
+<h2>🌦️ Weather Overview</h2>
+</div>
+
+<div class="weather-card">
+
+<div class="weather-main">
+<div>
+<p id="weatherCity">Farm Weather</p>
+<div class="temperature" id="bigTemp">--°C</div>
+<p id="weatherText">Fetching weather...</p>
+</div>
+<div style="font-size:60px" id="weatherIcon">🌤️</div>
+</div>
+
+<div class="weather-info">
+
+<div>
+<small>Humidity</small>
+<strong id="humidity">--%</strong>
+</div>
+
+<div>
+<small>Wind</small>
+<strong id="wind">-- km/h</strong>
+</div>
+
+<div>
+<small>Rain</small>
+<strong id="rain">-- mm</strong>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+
+<div class="section-title">
+<h2>🔔 Farm Alerts</h2>
+</div>
+
+<div id="dashboardAlerts">
+<div class="alert alert-green">
+🌱 Your crops are being monitored.
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="section-title">
+<h2>🌱 My Crops</h2>
+<button onclick="showPage('crops')">View All</button>
+</div>
+
+<div class="crop-list" id="dashboardCrops"></div>
+
+</div>
+
+</section>
+
+<!-- CROPS PAGE -->
+
+<section class="page" id="crops">
+
+<div class="card">
+
+<div class="section-title">
+<h2>🌾 My Crops</h2>
+<button class="primary" onclick="openCropModal()">＋ Add Crop</button>
+</div>
+
+<div class="crop-list" id="allCrops"></div>
+
+</div>
+
+</section>
+
+<!-- WEATHER PAGE -->
+
+<section class="page" id="weather">
+
+<div class="card">
+
+<div class="section-title">
+<h2>🌦️ Weather Forecast</h2>
+<button onclick="loadWeather()">↻ Refresh</button>
+</div>
+
+<div id="weatherFull"></div>
+
+</div>
+
+</section>
+
+<!-- HARVEST PAGE -->
+
+<section class="page" id="harvest">
+
+<div class="card">
+
+<div class="section-title">
+<h2>📅 Harvest Planner</h2>
+</div>
+
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Crop</th>
+<th>Cultivation Date</th>
+<th>Estimated Harvest</th>
+<th>Remaining Days</th>
+</tr>
+</thead>
+<tbody id="harvestTable"></tbody>
+</table>
+</div>
+
+</div>
+
+</section>
+
+<!-- SPRAY RECORDS -->
+
+<section class="page" id="spray">
+
+<div class="card">
+
+<div class="section-title">
+<h2>💊 Spray Records</h2>
+<button class="primary" onclick="openSprayModal()">＋ Add Record</button>
+</div>
+
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Crop</th>
+<th>Product</th>
+<th>Applied</th>
+<th>PHI</th>
+<th>Earliest Harvest</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="sprayTable"></tbody>
+</table>
+</div>
+
+</div>
+
+</section>
+
+<!-- GUIDE -->
+
+<section class="page" id="guide">
+
+<div class="card">
+
+<h2>📚 Crop Guide</h2>
+
+<div class="crop-list" style="margin-top:20px">
+
+<div class="crop-card">
+<h3>🍅 Tomato</h3>
+<p>Typical crop duration varies depending on variety and conditions.</p>
+</div>
+
+<div class="crop-card">
+<h3>🌾 Wheat</h3>
+<p>Monitor temperature, moisture and crop development.</p>
+</div>
+
+<div class="crop-card">
+<h3>🥔 Potato</h3>
+<p>Monitor soil moisture and weather during development.</p>
+</div>
+
+<div class="crop-card">
+<h3>🌽 Maize</h3>
+<p>Monitor rainfall, wind and crop development.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ALERTS -->
+
+<section class="page" id="alerts">
+
+<div class="card">
+<h2>🔔 Farm Alerts</h2>
+<div id="allAlerts" style="margin-top:20px"></div>
+</div>
+
+</section>
+
+<!-- AI HELPER -->
+
+<section class="page" id="ai">
+
+<div class="card">
+
+<div class="section-title">
+<div>
+<h2 id="aiTitle">🤖 AI Farm Helper</h2>
+<p id="aiSubtitle" style="color:var(--muted);font-size:14px;margin-top:4px;">Tap any picture button or press Speak — no typing needed.</p>
+</div>
+<label style="font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;">
+<input type="checkbox" id="aiAutoSpeak" checked>
+<span id="aiAutoSpeakLabel">🔊 Auto-speak answers</span>
+</label>
+</div>
+
+<div class="ai-voice-bar">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+<button type="button" class="ai-mic-btn" id="aiMicBtn" onclick="startVoiceQuestion()">
+🎤 <span id="aiMicText">Tap &amp; Speak</span>
+</button>
+<span id="aiVoiceStatus" style="font-size:14px;color:var(--text);">Speak in English or Hindi</span>
+</div>
+<button type="button" class="ai-chip" onclick="stopSpeaking()" id="aiStopSpeakBtn">🔇 Stop Audio</button>
+</div>
+
+<div class="ai-quick-grid" id="aiQuickGrid">
+<button type="button" class="ai-quick-btn" onclick="askPreset('harvest')">
+<span class="ai-quick-emoji">🌾</span>
+<span data-i18n="qHarvest">When should I harvest?</span>
+</button>
+<button type="button" class="ai-quick-btn" onclick="askPreset('spray')">
+<span class="ai-quick-emoji">💊</span>
+<span data-i18n="qSpray">Can I spray today?</span>
+</button>
+<button type="button" class="ai-quick-btn" onclick="askPreset('water')">
+<span class="ai-quick-emoji">💧</span>
+<span data-i18n="qWater">Should I water crops?</span>
+</button>
+<button type="button" class="ai-quick-btn" onclick="askPreset('problem')">
+<span class="ai-quick-emoji">🐛</span>
+<span data-i18n="qProblem">Crop pest or leaf issue</span>
+</button>
+<button type="button" class="ai-quick-btn" onclick="askPreset('addcrop')">
+<span class="ai-quick-emoji">🌱</span>
+<span data-i18n="qAddCrop">Help me add a crop</span>
+</button>
+<button type="button" class="ai-quick-btn" onclick="askPreset('howto')">
+<span class="ai-quick-emoji">📖</span>
+<span data-i18n="qHowTo">How to use this app?</span>
+</button>
+</div>
+
+<div class="ai-chat-box" id="aiChatBox"></div>
+
+<form class="ai-input-row" onsubmit="handleAiSubmit(event)">
+<input id="aiInput" placeholder="Ask anything or tap 🎤 Speak above...">
+<button type="button" onclick="startVoiceQuestion()" title="Speak" aria-label="Speak">🎤</button>
+<button type="submit" class="primary" id="aiSendBtn">Ask AI</button>
+</form>
+
+<div class="ai-settings">
+<details>
+<summary style="cursor:pointer;font-weight:bold;color:var(--green);" id="aiSettingsSummary">⚙️ Optional: Connect Live Gemini AI Key</summary>
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+<input type="password" id="geminiApiKey" placeholder="Paste Gemini API key (optional)" style="flex:1;min-width:220px;">
+<button type="button" class="primary" onclick="saveGeminiKey()" id="saveKeyBtn">Save Key</button>
+<button type="button" onclick="clearGeminiKey()" id="clearKeyBtn">Clear</button>
+</div>
+<p style="margin-top:8px;font-size:12px;" id="aiKeyNote">Works offline/built-in even without a key. Key stays only in this browser.</p>
+</details>
+</div>
+
+</div>
+
+</section>
+
+</main>
+</div>
+
+<button type="button" class="ai-fab" id="aiFab" onclick="openAiHelper()">
+🤖 <span id="aiFabText">Ask AI • 🎤</span>
+</button>
+
+<!-- ADD CROP MODAL -->
+
+<div class="modal" id="cropModal">
+
+<div class="modal-box">
+
+<button class="close" onclick="closeCropModal()">×</button>
+
+<h2>🌱 Add Crop</h2>
+
+<div class="ai-modal-helper">
+<span id="cropVoiceHint">🎙️ Hard to type? Tap Speak and say e.g. "Tomato 2 acres loamy"</span>
+<button type="button" class="ai-chip" onclick="voiceFillCropForm()" id="cropVoiceBtn">🎤 Speak</button>
+</div>
+
+<form id="cropForm">
+
+<div class="form-group">
+<label>Crop Name</label>
+<select id="cropName" required>
+<option value="">Select crop</option>
+<option>Tomato</option>
+<option>Wheat</option>
+<option>Potato</option>
+<option>Rice</option>
+<option>Maize</option>
+<option>Mustard</option>
+<option>Onion</option>
+<option>Chilli</option>
+<option>Cotton</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Field Name</label>
+<input id="fieldName" placeholder="e.g. Field 1">
+</div>
+
+<div class="form-group">
+<label>Cultivation Date</label>
+<input type="date" id="cultivationDate" required>
+</div>
+
+<div class="form-group">
+<label>Crop Duration (Days)</label>
+<input type="number" id="duration" value="100" min="1" required>
+</div>
+
+<div class="form-group">
+<label>Area (Acres)</label>
+<input type="number" id="area" step="0.1">
+</div>
+
+<div class="form-group">
+<label>Soil Type</label>
+<select id="soil">
+<option value="">Select soil</option>
+<option>Clay</option>
+<option>Loamy</option>
+<option>Sandy</option>
+<option>Silt</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Location</label>
+<input id="location" placeholder="City or village">
+</div>
+
+<button type="submit" class="primary" style="width:100%">
+Save Crop
+</button>
+
+</form>
+
+</div>
+</div>
+
+<!-- SPRAY MODAL -->
+
+<div class="modal" id="sprayModal">
+
+<div class="modal-box">
+
+<button class="close" onclick="closeSprayModal()">×</button>
+
+<h2>💊 Add Spray Record</h2>
+
+<form id="sprayForm">
+
+<div class="form-group">
+<label>Crop</label>
+<select id="sprayCrop" required></select>
+</div>
+
+<div class="form-group">
+<label>Product Name</label>
+<input id="product" required>
+</div>
+
+<div class="form-group">
+<label>Application Date</label>
+<input type="date" id="applicationDate" required>
+</div>
+
+<div class="form-group">
+<label>Verified PHI (Days)</label>
+<input type="number" id="phi" min="0" required>
+</div>
+
+<div class="form-group">
+<label>
+<input type="checkbox" id="verified">
+I checked the exact product label
+</label>
+</div>
+
+<button class="primary" style="width:100%">
+Save Record
+</button>
+
+</form>
+
+</div>
+</div>
+
+<script>
+
+/* ===============================
+   DATA STORAGE
+================================ */
+
+let crops = JSON.parse(localStorage.getItem("harvestsafeCrops") || "[]");
+let sprays = JSON.parse(localStorage.getItem("harvestsafeSprays") || "[]");
+let latestWeather = null;
+let aiState = {
+    lang: "en",
+    pendingCrop: null,
+    initialized: false,
+    recognition: null,
+    listening: false
+};
+
+document.getElementById("menuDashboard").classList.add("active");
+
+function saveData(){
+    localStorage.setItem("harvestsafeCrops",JSON.stringify(crops));
+    localStorage.setItem("harvestsafeSprays",JSON.stringify(sprays));
+}
+
+function escapeHtml(value){
+    return String(value ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#39;");
+}
+
+/* ===============================
+   NAVIGATION
+================================ */
+
+function showPage(page,element){
+
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".menu-item").forEach(m=>m.classList.remove("active"));
+
+    if(element) element.classList.add("active");
+
+    const fab=document.getElementById("aiFab");
+    if(fab) fab.style.display=(page==="ai")?"none":"flex";
+
+    if(page==="ai" && !aiState.initialized){
+        initAiChat();
+    }
+
+    renderAll();
+}
+
+function openAiHelper(){
+    showPage("ai", document.getElementById("menuAi"));
+}
+
+/* ===============================
+   CROP CALCULATIONS
+================================ */
+
+function getHarvestDate(crop){
+
+    let date = new Date(crop.cultivation);
+
+    date.setDate(date.getDate()+Number(crop.duration));
+
+    return date;
+}
+
+function daysRemaining(date){
+
+    let today = new Date();
+    today.setHours(0,0,0,0);
+
+    let target = new Date(date);
+    target.setHours(0,0,0,0);
+
+    return Math.ceil((target-today)/(1000*60*60*24));
+}
+
+function getCropProgress(crop){
+
+    let total = Number(crop.duration);
+    let elapsed = daysRemaining(new Date(crop.cultivation)) * -1;
+
+    return Math.max(0,Math.min(100,(elapsed/total)*100));
+}
+
+function formatDate(date){
+
+    return new Date(date).toLocaleDateString();
+}
+
+/* ===============================
+   CROP UI
+================================ */
+
+function cropEmoji(name){
+
+    const icons={
+        Tomato:"🍅",
+        Wheat:"🌾",
+        Potato:"🥔",
+        Rice:"🌾",
+        Maize:"🌽",
+        Mustard:"🌼",
+        Onion:"🧅",
+        Chilli:"🌶️"
+    };
+
+    return icons[name]||"🌱";
+}
+
+function cropCard(crop){
+
+    let harvest=getHarvestDate(crop);
+    let remaining=daysRemaining(harvest);
+    let progress=getCropProgress(crop);
+
+    return `
+    <div class="crop-card">
+
+        <div class="crop-header">
+            <div>
+                <div class="crop-icon">${cropEmoji(crop.name)}</div>
+                <div class="crop-name">${crop.name}</div>
+            </div>
+
+            <span class="badge">${remaining>0?remaining+" days left":"Harvest window reached"}</span>
+        </div>
+
+        <div class="crop-meta">
+            📍 ${crop.field||"Farm"} 
+            • ${crop.area||"-"} acres
+        </div>
+
+        <p>Cultivated: ${formatDate(crop.cultivation)}</p>
+
+        <div class="progress">
+            <div class="progress-bar" style="width:${progress}%"></div>
+        </div>
+
+        <div class="crop-bottom">
+            <span>${Math.round(progress)}% growth timeline</span>
+            <span>🌾 ${formatDate(harvest)}</span>
+        </div>
+
+        <button onclick="deleteCrop('${crop.id}')" 
+        style="margin-top:15px;color:#b33;border:none;background:none">
+        Delete
+        </button>
+
+    </div>
+    `;
+}
+
+function renderCrops(){
+
+    document.getElementById("dashboardCrops").innerHTML=
+        crops.length
+        ?crops.slice(0,4).map(cropCard).join("")
+        :`<div class="empty">No crops added yet. Add your first crop 🌱</div>`;
+
+    document.getElementById("allCrops").innerHTML=
+        crops.length
+        ?crops.map(cropCard).join("")
+        :`<div class="empty">No crops yet.</div>`;
+}
+
+/* ===============================
+   HARVEST TABLE
+================================ */
+
+function renderHarvest(){
+
+    let html=crops.map(crop=>{
+
+        let harvest=getHarvestDate(crop);
+        let remaining=daysRemaining(harvest);
+
+        return `
+        <tr>
+        <td>${cropEmoji(crop.name)} ${crop.name}</td>
+        <td>${formatDate(crop.cultivation)}</td>
+        <td>${formatDate(harvest)}</td>
+        <td>${remaining>0?remaining+" days":"Ready for review"}</td>
+        </tr>
+        `;
+    }).join("");
+
+    document.getElementById("harvestTable").innerHTML=
+        html||`<tr><td colspan="4">No crops added.</td></tr>`;
+}
+
+/* ===============================
+   SPRAY RECORDS
+================================ */
+
+function renderSprays(){
+
+    let html=sprays.map(s=>{
+
+        let harvest=new Date(s.application);
+        harvest.setDate(harvest.getDate()+Number(s.phi));
+
+        let status=s.verified
+        ?"Verified label entered"
+        :"⚠️ Unverified";
+
+        return `
+        <tr>
+        <td>${s.crop}</td>
+        <td>${s.product}</td>
+        <td>${formatDate(s.application)}</td>
+        <td>${s.phi} days</td>
+        <td>${s.verified?formatDate(harvest):"Check label"}</td>
+        <td>${status}</td>
+        </tr>
+        `;
+    }).join("");
+
+    document.getElementById("sprayTable").innerHTML=
+        html||`<tr><td colspan="6">No spray records yet.</td></tr>`;
+}
+
+/* ===============================
+   ALERTS
+================================ */
+
+function generateAlerts(){
+
+    let alerts=[];
+    const aiTip=buildDailyAiSummary();
+
+    if(aiTip){
+        alerts.push(`
+        <div class="alert alert-green" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <span>🤖 <strong>${aiState.lang==="hi"?"AI सलाह":"AI Daily Tip"}:</strong> ${escapeHtml(aiTip)}</span>
+            <button type="button" class="ai-chip" data-speak="${escapeHtml(aiTip)}" onclick="speakText(this.dataset.speak)">🔊</button>
+        </div>
+        `);
+    }
+
+    crops.forEach(crop=>{
+
+        let harvest=getHarvestDate(crop);
+        let remaining=daysRemaining(harvest);
+
+        if(remaining<=7&&remaining>=0){
+
+            alerts.push(`
+            <div class="alert alert-yellow">
+            📅 ${crop.name} harvest estimate is approaching (${remaining} days).
+            </div>
+            `);
+        }
+
+        if(remaining<0){
+
+            alerts.push(`
+            <div class="alert alert-green">
+            🌾 ${crop.name} estimated maturity date has passed. Check crop maturity in the field.
+            </div>
+            `);
+        }
+    });
+
+    if(!alerts.length){
+
+        alerts.push(`
+        <div class="alert alert-green">
+        🌱 No crop maturity alerts at the moment.
+        </div>
+        `);
+    }
+
+    document.getElementById("dashboardAlerts").innerHTML=alerts.join("");
+    document.getElementById("allAlerts").innerHTML=alerts.join("");
+
+    document.getElementById("alertCount").innerText=
+        crops.filter(c=>daysRemaining(getHarvestDate(c))<=7).length;
+}
+
+/* ===============================
+   DASHBOARD
+================================ */
+
+function renderDashboard(){
+
+    document.getElementById("activeCount").innerText=crops.length;
+    document.getElementById("harvestCount").innerText=crops.length;
+
+}
+
+/* ===============================
+   RENDER
+================================ */
+
+function renderAll(){
+
+    renderDashboard();
+    renderCrops();
+    renderHarvest();
+    renderSprays();
+    generateAlerts();
+}
+
+/* ===============================
+   ADD CROP
+================================ */
+
+function openCropModal(){
+    document.getElementById("cropModal").style.display="flex";
+}
+
+function closeCropModal(){
+    document.getElementById("cropModal").style.display="none";
+}
+
+document.getElementById("cropForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let crop={
+        id:Date.now().toString(),
+        name:document.getElementById("cropName").value,
+        field:document.getElementById("fieldName").value,
+        cultivation:document.getElementById("cultivationDate").value,
+        duration:document.getElementById("duration").value,
+        area:document.getElementById("area").value,
+        soil:document.getElementById("soil").value,
+        location:document.getElementById("location").value
+    };
+
+    crops.push(crop);
+
+    saveData();
+    renderAll();
+
+    this.reset();
+    closeCropModal();
+});
+
+/* ===============================
+   DELETE CROP
+================================ */
+
+function deleteCrop(id){
+
+    if(confirm("Delete this crop?")){
+
+        crops=crops.filter(c=>c.id!==id);
+
+        saveData();
+        renderAll();
+    }
+}
+
+/* ===============================
+   ADD SPRAY
+================================ */
+
+function openSprayModal(){
+
+    let select=document.getElementById("sprayCrop");
+
+    select.innerHTML=crops.map(c=>
+        `<option value="${c.name}">${c.name}</option>`
+    ).join("");
+
+    if(!crops.length){
+
+        alert("Please add a crop first.");
+        return;
+    }
+
+    document.getElementById("sprayModal").style.display="flex";
+}
+
+function closeSprayModal(){
+    document.getElementById("sprayModal").style.display="none";
+}
+
+document.getElementById("sprayForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let spray={
+        crop:document.getElementById("sprayCrop").value,
+        product:document.getElementById("product").value,
+        application:document.getElementById("applicationDate").value,
+        phi:document.getElementById("phi").value,
+        verified:document.getElementById("verified").checked
+    };
+
+    sprays.push(spray);
+
+    saveData();
+    renderAll();
+
+    this.reset();
+    closeSprayModal();
+});
+
+/* ===============================
+   LANGUAGE
+================================ */
+
+const translations={
+
+en:{
+welcome:"Good day, Farmer 🌱",
+subtitle:"Here's what's happening on your farm today.",
+menuDashboard:"Dashboard",
+menuCrops:"My Crops",
+menuWeather:"Weather",
+menuHarvest:"Harvest Planner",
+menuSpray:"Spray Records",
+menuGuide:"Crop Guide",
+menuAlerts:"Alerts",
+menuAi:"AI Helper",
+aiFab:"Ask AI • 🎤",
+aiTitle:"🤖 AI Farm Helper",
+aiSubtitle:"Tap any picture button or press Speak — no typing needed.",
+aiAutoSpeak:"🔊 Auto-speak answers",
+aiMicText:"Tap & Speak",
+aiVoiceStatus:"Speak in English or Hindi",
+aiStopSpeak:"🔇 Stop Audio",
+aiInputPlaceholder:"Ask anything or tap 🎤 Speak above...",
+aiSendBtn:"Ask AI",
+qHarvest:"When should I harvest?",
+qSpray:"Can I spray today?",
+qWater:"Should I water crops?",
+qProblem:"Crop pest or leaf issue",
+qAddCrop:"Help me add a crop",
+qHowTo:"How to use this app?",
+cropVoiceHint:"🎙️ Hard to type? Tap Speak and say e.g. \"Tomato 2 acres loamy\"",
+cropVoiceBtn:"🎤 Speak"
+},
+
+hi:{
+welcome:"नमस्ते किसान 🌱",
+subtitle:"आज आपके खेत में क्या हो रहा है।",
+menuDashboard:"होम",
+menuCrops:"मेरी फसलें",
+menuWeather:"मौसम",
+menuHarvest:"कटाई योजना",
+menuSpray:"स्प्रे रिकॉर्ड",
+menuGuide:"फसल गाइड",
+menuAlerts:"अलर्ट",
+menuAi:"AI मदद",
+aiFab:"AI से पूछें • 🎤",
+aiTitle:"🤖 AI किसान मददगार",
+aiSubtitle:"लिखने की ज़रूरत नहीं — किसी भी चित्र पर दबाएँ या बोलकर पूछें।",
+aiAutoSpeak:"🔊 जवाब बोलकर सुनाएँ",
+aiMicText:"दबाएँ और बोलें",
+aiVoiceStatus:"हिंदी या अंग्रेज़ी में बोलें",
+aiStopSpeak:"🔇 आवाज़ बंद करें",
+aiInputPlaceholder:"अपना सवाल लिखें या ऊपर 🎤 दबाकर बोलें...",
+aiSendBtn:"पूछें",
+qHarvest:"कटाई कब करें?",
+qSpray:"क्या आज स्प्रे करें?",
+qWater:"क्या आज सिंचाई करें?",
+qProblem:"फसल में कीड़े या रोग",
+qAddCrop:"आसान तरीके से फसल जोड़ें",
+qHowTo:"ऐप कैसे इस्तेमाल करें?",
+cropVoiceHint:"🎙️ लिखने में दिक्कत है? बोलकर भरें जैसे \"टमाटर 2 एकड़\"",
+cropVoiceBtn:"🎤 बोलें"
+}
+
+};
+
+function changeLanguage(){
+
+    let lang=document.getElementById("language").value;
+    aiState.lang=lang;
+    let t=translations[lang];
+
+    document.getElementById("welcome").innerText=t.welcome;
+    document.getElementById("subtitle").innerText=t.subtitle;
+    document.getElementById("aiFabText").innerText=t.aiFab;
+    document.getElementById("aiTitle").innerText=t.aiTitle;
+    document.getElementById("aiSubtitle").innerText=t.aiSubtitle;
+    document.getElementById("aiAutoSpeakLabel").innerText=t.aiAutoSpeak;
+    document.getElementById("aiMicText").innerText=t.aiMicText;
+    document.getElementById("aiVoiceStatus").innerText=t.aiVoiceStatus;
+    document.getElementById("aiStopSpeakBtn").innerText=t.aiStopSpeak;
+    document.getElementById("aiInput").placeholder=t.aiInputPlaceholder;
+    document.getElementById("aiSendBtn").innerText=t.aiSendBtn;
+    document.getElementById("cropVoiceHint").innerText=t.cropVoiceHint;
+    document.getElementById("cropVoiceBtn").innerText=t.cropVoiceBtn;
+
+    document.querySelectorAll("[data-i18n]").forEach(el=>{
+        const key=el.getAttribute("data-i18n");
+        if(t[key]) el.innerText=t[key];
+    });
+
+    document.querySelectorAll("[data-en][data-hi]").forEach(el=>{
+        el.innerText=el.getAttribute(lang==="hi"?"data-hi":"data-en");
+    });
+
+    generateAlerts();
+}
+
+/* ===============================
+   WEATHER API
+================================ */
+
+async function loadWeather(){
+
+    try{
+
+        // Jaipur coordinates as default
+        const lat=26.9124;
+        const lon=75.7873;
+
+        const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto`;
+
+        const response=await fetch(url);
+        const data=await response.json();
+
+        latestWeather=data;
+        let current=data.current;
+
+        document.getElementById("temperature").innerText=
+            current.temperature_2m+"°C";
+
+        document.getElementById("bigTemp").innerText=
+            current.temperature_2m+"°C";
+
+        document.getElementById("humidity").innerText=
+            current.relative_humidity_2m+"%";
+
+        document.getElementById("wind").innerText=
+            current.wind_speed_10m+" km/h";
+
+        document.getElementById("rain").innerText=
+            current.precipitation+" mm";
+
+        document.getElementById("weatherDescription").innerText=
+            "Current weather";
+
+        document.getElementById("weatherText").innerText=
+            "Live weather information";
+
+        document.getElementById("weatherCity").innerText=
+            "Jaipur";
+
+        // Forecast
+
+        let forecast="";
+
+        for(let i=0;i<data.daily.time.length;i++){
+
+            forecast+=`
+            <div class="crop-card" style="margin-bottom:12px">
+                <strong>${data.daily.time[i]}</strong>
+                <p>🌡️ ${data.daily.temperature_2m_max[i]}° / 
+                ${data.daily.temperature_2m_min[i]}°</p>
+                <p>🌧️ Rain probability:
+                ${data.daily.precipitation_probability_max[i]??0}%</p>
+            </div>
+            `;
+        }
+
+        document.getElementById("weatherFull").innerHTML=forecast;
+        generateAlerts();
+
+    }catch(error){
+
+        document.getElementById("weatherText").innerText=
+            "Weather unavailable. Please check your internet connection.";
+    }
+}
+
+/* ===============================
+   AI FARM HELPER & VOICE SUPPORT
+================================ */
+
+const CROP_KNOWLEDGE = {
+    Tomato: { en: "Needs regular light watering; harvest when fruit turns firm red/orange. Watch for blight in high humidity.", hi: "नियमित हल्की सिंचाई दें; फल लाल-नारंगी और सख्त होने पर तोड़ें। ज़्यादा नमी में झुलसा रोग का ध्यान रखें।", duration: 75 },
+    Wheat: { en: "Harvest when grains are hard and golden-yellow. Avoid irrigation close to maturity.", hi: "दाने सख्त और सुनहरे पीले होने पर कटाई करें। पकने के करीब सिंचाई बंद करें।", duration: 120 },
+    Potato: { en: "Keep soil evenly moist during tuber growth. Harvest after vines yellow and dry.", hi: "कंद बढ़ते समय मिट्टी में हल्की नमी रखें। पत्ते पीले होकर सूखने पर खुदाई करें।", duration: 95 },
+    Rice: { en: "Drain field 10-15 days before harvest for uniform ripening.", hi: "एक साथ पकने के लिए कटाई से 10-15 दिन पहले खेत से पानी निकाल दें।", duration: 125 },
+    Maize: { en: "Ensure good moisture at tasseling and grain filling; harvest when husks dry.", hi: "भुट्टा बनते समय नमी बनाए रखें; छिलका सूखने पर कटाई करें।", duration: 100 },
+    Mustard: { en: "Harvest when 75-80% pods turn yellow to prevent shattering.", hi: "75-80% फलियां पीली पड़ने पर कटाई करें ताकि दाने न झड़ें।", duration: 110 },
+    Onion: { en: "Stop watering when tops start falling over; cure bulbs in shade after lifting.", hi: "पत्ते झुकने पर सिंचाई रोकें; निकालने के बाद प्याज को छाया में सुखाएँ।", duration: 115 },
+    Chilli: { en: "Pick regularly to encourage more fruiting; avoid waterlogging.", hi: "अधिक फल पाने के लिए नियमित तुड़ाई करें; खेत में पानी न भरने दें।", duration: 90 },
+    Cotton: { en: "Pick open bolls on dry sunny days for clean lint.", hi: "साफ़ कपास के लिए सूखे और धूप वाले दिन खिले हुए टिंडे चुनें।", duration: 150 }
+};
+
+function getGeminiKey(){
+    return localStorage.getItem("harvestsafeGeminiKey") || "";
+}
+
+function saveGeminiKey(){
+    const val=document.getElementById("geminiApiKey").value.trim();
+    if(!val) return;
+    localStorage.setItem("harvestsafeGeminiKey", val);
+    addAiMessage("bot", aiState.lang==="hi"
+        ? "✅ Gemini API कुंजी सेव हो गई है। अब AI और बेहतर जवाब देगा।"
+        : "✅ Gemini API key saved. Live AI responses are now enabled.");
+}
+
+function clearGeminiKey(){
+    localStorage.removeItem("harvestsafeGeminiKey");
+    document.getElementById("geminiApiKey").value="";
+    addAiMessage("bot", aiState.lang==="hi"
+        ? "कुंजी हटा दी गई। बिल्ट-इन स्मार्ट AI चालू है।"
+        : "API key cleared. Built-in Smart Farm AI remains active.");
+}
+
+function initAiChat(){
+    aiState.initialized=true;
+    const savedKey=getGeminiKey();
+    if(savedKey) document.getElementById("geminiApiKey").value=savedKey;
+
+    const box=document.getElementById("aiChatBox");
+    box.innerHTML="";
+    const welcomeText = aiState.lang==="hi"
+        ? "नमस्ते किसान भाई! मैं आपका AI मददगार हूँ। नीचे दिए किसी चित्र बटन को दबाएँ या 🎤 बटन दबाकर बोलें।"
+        : "Hello Farmer! I am your HarvestSafe AI Helper. Tap any picture button above or press 🎤 Speak to ask in your own voice.";
+    addAiMessage("bot", welcomeText, [
+        { label: aiState.lang==="hi" ? "🌾 कटाई देखें" : "🌾 Check Harvest", action: () => askPreset("harvest") },
+        { label: aiState.lang==="hi" ? "💊 स्प्रे सुरक्षा" : "💊 Spray Check", action: () => askPreset("spray") },
+        { label: aiState.lang==="hi" ? "🌱 फसल जोड़ें" : "🌱 Add Crop", action: () => askPreset("addcrop") }
+    ], false);
+}
+
+function addAiMessage(role, text, chips=[], autoSpeak=true){
+    const box=document.getElementById("aiChatBox");
+    const div=document.createElement("div");
+    div.className=`ai-msg ${role}`;
+    const safeHtml=escapeHtml(text).replace(/\n/g,"<br>");
+    div.innerHTML=`<div>${safeHtml}</div>`;
+
+    if(role==="bot"){
+        const actions=document.createElement("div");
+        actions.className="ai-msg-actions";
+
+        const listenBtn=document.createElement("button");
+        listenBtn.type="button";
+        listenBtn.className="ai-chip";
+        listenBtn.innerText=aiState.lang==="hi" ? "🔊 सुनें" : "🔊 Listen";
+        listenBtn.onclick=()=>speakText(text);
+        actions.appendChild(listenBtn);
+
+        chips.forEach(chip=>{
+            const b=document.createElement("button");
+            b.type="button";
+            b.className="ai-chip";
+            b.innerText=chip.label;
+            b.onclick=chip.action;
+            actions.appendChild(b);
+        });
+
+        div.appendChild(actions);
+
+        if(autoSpeak && document.getElementById("aiAutoSpeak")?.checked){
+            speakText(text);
+        }
+    }
+
+    box.appendChild(div);
+    box.scrollTop=box.scrollHeight;
+}
+
+function speakText(text){
+    if(!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const clean=String(text).replace(/[*_#`🌱🌾💊💧🐛📖🔊🎤🤖✅⚠️📅🌦️📍]/g,"");
+    const utter=new SpeechSynthesisUtterance(clean);
+    const hasHindi=/[\u0900-\u097F]/.test(clean);
+    utter.lang=(hasHindi || aiState.lang==="hi") ? "hi-IN" : "en-IN";
+    utter.rate=0.95;
+    window.speechSynthesis.speak(utter);
+}
+
+function stopSpeaking(){
+    if("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+function startVoiceQuestion(){
+    const SR=window.SpeechRecognition || window.webkitSpeechRecognition;
+    const statusEl=document.getElementById("aiVoiceStatus");
+    const micBtn=document.getElementById("aiMicBtn");
+
+    if(!SR){
+        const msg=aiState.lang==="hi"
+            ? "इस ब्राउज़र में बोलने की सुविधा उपलब्ध नहीं है। ऊपर दिए बड़े चित्र बटन दबाएँ।"
+            : "Voice input is not supported in this browser. Please tap any of the big picture buttons above or type below.";
+        statusEl.innerText=msg;
+        addAiMessage("bot", msg);
+        return;
+    }
+
+    if(aiState.listening && aiState.recognition){
+        aiState.recognition.stop();
+        return;
+    }
+
+    const rec=new SR();
+    aiState.recognition=rec;
+    aiState.listening=true;
+    rec.lang=aiState.lang==="hi" ? "hi-IN" : "en-IN";
+    rec.interimResults=false;
+    rec.maxAlternatives=1;
+
+    micBtn.classList.add("listening");
+    statusEl.innerText=aiState.lang==="hi" ? "सुन रहा हूँ... अब बोलें" : "Listening... Speak now";
+
+    rec.onresult=(event)=>{
+        const transcript=event.results[0][0].transcript;
+        document.getElementById("aiInput").value=transcript;
+        statusEl.innerText=aiState.lang==="hi" ? "सुना गया: " + transcript : "Heard: " + transcript;
+        processUserQuestion(transcript);
+    };
+
+    rec.onerror=()=>{
+        statusEl.innerText=aiState.lang==="hi" ? "आवाज़ साफ़ नहीं आई, फिर से दबाएँ।" : "Could not hear clearly. Tap Speak again.";
+    };
+
+    rec.onend=()=>{
+        aiState.listening=false;
+        micBtn.classList.remove("listening");
+    };
+
+    rec.start();
+}
+
+function voiceFillCropForm(){
+    const SR=window.SpeechRecognition || window.webkitSpeechRecognition;
+    const hint=document.getElementById("cropVoiceHint");
+    if(!SR){
+        hint.innerText=aiState.lang==="hi"
+            ? "बोलने की सुविधा इस ब्राउज़र में नहीं है — नीचे से फसल चुनें।"
+            : "Voice not supported in this browser — please pick crop below.";
+        return;
+    }
+
+    const rec=new SR();
+    rec.lang=aiState.lang==="hi" ? "hi-IN" : "en-IN";
+    hint.innerText=aiState.lang==="hi" ? "🎤 बोलें... जैसे 'टमाटर 2 एकड़'" : "🎤 Listening... say e.g. 'Tomato 2 acres loamy'";
+
+    rec.onresult=(event)=>{
+        const spoken=event.results[0][0].transcript;
+        const parsed=parseCropFromText(spoken);
+        if(parsed){
+            document.getElementById("cropName").value=parsed.name;
+            if(parsed.area) document.getElementById("area").value=parsed.area;
+            if(parsed.soil) document.getElementById("soil").value=parsed.soil;
+            document.getElementById("cultivationDate").value=parsed.cultivation;
+            document.getElementById("duration").value=parsed.duration;
+            hint.innerText=(aiState.lang==="hi" ? "✅ भर दिया गया: " : "✅ Filled: ") + parsed.name + (parsed.area ? " ("+parsed.area+" acres)" : "");
+        }else{
+            hint.innerText=(aiState.lang==="hi" ? "सुना: " : "Heard: ") + spoken + (aiState.lang==="hi" ? " — कृपया फसल चुनें।" : " — please select crop below.");
+        }
+    };
+
+    rec.start();
+}
+
+function parseCropFromText(text){
+    const lower=text.toLowerCase();
+    const cropMap=[
+        { name:"Tomato", keys:["tomato","tamatar","टमाटर"] },
+        { name:"Wheat", keys:["wheat","gehu","gehun","गेहूं","गेहूँ"] },
+        { name:"Potato", keys:["potato","aloo","alu","आलू"] },
+        { name:"Rice", keys:["rice","paddy","dhan","chawal","धान","चावल"] },
+        { name:"Maize", keys:["maize","corn","makka","मक्का"] },
+        { name:"Mustard", keys:["mustard","sarson","सरसों"] },
+        { name:"Onion", keys:["onion","pyaz","pyaaz","प्याज"] },
+        { name:"Chilli", keys:["chilli","chili","mirch","मिर्च"] },
+        { name:"Cotton", keys:["cotton","kapas","कपास"] }
+    ];
+
+    let foundCrop=null;
+    for(const item of cropMap){
+        if(item.keys.some(k=>lower.includes(k))){
+            foundCrop=item.name;
+            break;
+        }
+    }
+    if(!foundCrop) return null;
+
+    const areaMatch=lower.match(/(\d+(?:\.\d+)?)\s*(?:acre|acres|एकड़|ekad)/i);
+    let soil="";
+    if(lower.includes("clay")||lower.includes("चिकनी")) soil="Clay";
+    else if(lower.includes("loam")||lower.includes("दोमट")) soil="Loamy";
+    else if(lower.includes("sand")||lower.includes("रेतीली")||lower.includes("बलुई")) soil="Sandy";
+    else if(lower.includes("silt")||lower.includes("गाद")) soil="Silt";
+
+    const d=new Date();
+    if(lower.includes("yesterday")||lower.includes("कल")){
+        d.setDate(d.getDate()-1);
+    }
+    const isoDate=d.toISOString().split("T")[0];
+    const defaultDuration=(CROP_KNOWLEDGE[foundCrop] && CROP_KNOWLEDGE[foundCrop].duration) || 100;
+
+    return {
+        name: foundCrop,
+        field: "Field 1",
+        cultivation: isoDate,
+        duration: defaultDuration,
+        area: areaMatch ? areaMatch[1] : "",
+        soil: soil,
+        location: ""
+    };
+}
+
+function saveParsedCrop(){
+    if(!aiState.pendingCrop) return;
+    const crop={ id: Date.now().toString(), ...aiState.pendingCrop };
+    crops.push(crop);
+    saveData();
+    renderAll();
+    aiState.pendingCrop=null;
+    addAiMessage("bot", aiState.lang==="hi"
+        ? `✅ ${crop.name} आपकी फसलों में जोड़ दिया गया है! आप 'मेरी फसलें' में देख सकते हैं।`
+        : `✅ Added ${crop.name} to My Crops! You can view it anytime in My Crops.`, [
+        { label: aiState.lang==="hi" ? "🌾 मेरी फसलें खोलें" : "🌾 Open My Crops", action: () => showPage("crops", document.getElementById("menuCrops")) }
+    ]);
+}
+
+function buildDailyAiSummary(){
+    const hi=aiState.lang==="hi";
+    if(!crops.length){
+        return hi
+            ? "'＋ Add Crop' दबाएँ या 'AI मदद' में बोलकर अपनी पहली फसल जोड़ें।"
+            : "Tap '+ Add Crop' or use 'AI Helper' and speak your crop name to get started.";
+    }
+
+    const today=new Date();
+    today.setHours(0,0,0,0);
+
+    for(const s of sprays){
+        const safeDate=new Date(s.application);
+        safeDate.setDate(safeDate.getDate()+Number(s.phi));
+        const waitDays=Math.ceil((safeDate-today)/(1000*60*60*24));
+        if(waitDays>0){
+            return hi
+                ? `${s.crop} पर स्प्रे के कारण ${waitDays} दिन और रुकें (${safeDate.toLocaleDateString()} के बाद कटाई सुरक्षित)।`
+                : `Wait ${waitDays} more day(s) before harvesting ${s.crop} (spray PHI ends ${safeDate.toLocaleDateString()}).`;
+        }
+    }
+
+    if(latestWeather && latestWeather.current){
+        const rainProb=(latestWeather.daily?.precipitation_probability_max?.[0]) ?? 0;
+        const wind=latestWeather.current.wind_speed_10m ?? 0;
+        if(rainProb>=50 || wind>=18){
+            return hi
+                ? `आज बारिश (${rainProb}%) या तेज़ हवा (${wind} km/h) की संभावना है — स्प्रे टालना बेहतर है।`
+                : `Rain (${rainProb}%) or strong wind (${wind} km/h) expected — avoid spraying today.`;
+        }
+    }
+
+    const nextCrop=crops.slice().sort((a,b)=>daysRemaining(getHarvestDate(a))-daysRemaining(getHarvestDate(b)))[0];
+    const rem=daysRemaining(getHarvestDate(nextCrop));
+    return hi
+        ? `${nextCrop.name} की अनुमानित कटाई में ${rem>0 ? rem+" दिन बाकी हैं" : "समय पूरा हो गया है, खेत जाँचें"}।`
+        : `${nextCrop.name}: ${rem>0 ? rem+" days until estimated harvest" : "harvest window reached — check field maturity"}.`;
+}
+
+function buildSymptomReply(symptom){
+    const hi=aiState.lang==="hi";
+    const map={
+        yellow: hi
+            ? "🟡 पीले पत्ते: अक्सर पानी की कमी/ज़्यादा पानी या नाइट्रोजन की कमी से होते हैं। पहले मिट्टी की नमी जाँचें। यदि जलभराव है तो पानी निकालें, और स्थानीय कृषि केंद्र (KVK) से खाद की सही मात्रा पूछें।"
+            : "🟡 Yellow Leaves: Often caused by overwatering, poor drainage, or nitrogen deficiency. Check soil moisture first, drain standing water, and consult your local agriculture center (KVK) before applying fertilizer.",
+        spots: hi
+            ? "🟤 पत्तों पर धब्बे: यह फफूंद (ब्लाइट/लीफ स्पॉट) हो सकता है, खासकर नमी में। प्रभावित पत्ते हटाएँ, ऊपर से सिंचाई न करें, और दवाई की बोतल का लेबल पढ़कर ही स्प्रे करें।"
+            : "🟤 Leaf Spots: Usually fungal spot or blight in humid weather. Remove badly affected leaves, avoid overhead watering, and verify exact label directions before any fungicide spray.",
+        insects: hi
+            ? "🐛 कीड़े / सुंडी: सुबह या शाम पत्तों के नीचे कीड़े देखें। शुरुआत में नीम तेल (Neem oil) मददगार होता है। किसी भी रसायन से पहले लेबल का PHI दिन ज़रूर देखें और स्प्रे रिकॉर्ड में लिखें।"
+            : "🐛 Insects / Worms: Check under leaves early morning. Neem-based sprays help for mild pests. Always check the product label PHI days and log it in Spray Records.",
+        wilt: hi
+            ? "🥀 पौधा मुरझाना: जड़ों की जाँच करें — यह पानी की कमी या जड़ सड़न हो सकती है। तुरंत ज़्यादा पानी न भरें, पहले उंगली से मिट्टी की नमी देखें।"
+            : "🥀 Plant Wilting: Check if soil is bone-dry or waterlogged. Avoid flooding the field; inspect roots for rot and keep drainage clear.",
+        rot: hi
+            ? "🍅 फल सड़न: सड़े हुए फल तुरंत तोड़कर खेत से दूर फेंकें ताकि रोग न फैले, और पौधों के नीचे हवा आने दें।"
+            : "🍅 Fruit Rot: Remove and discard rotting fruit away from the field immediately so it does not spread, and keep airflow around plants."
+    };
+    return map[symptom] || map.yellow;
+}
+
+function askPreset(type){
+    const hi=aiState.lang==="hi";
+    const labels={
+        harvest: hi ? "कटाई कब करें?" : "When should I harvest?",
+        spray: hi ? "क्या आज स्प्रे करें?" : "Can I spray today?",
+        water: hi ? "क्या आज सिंचाई करें?" : "Should I water crops?",
+        problem: hi ? "फसल में कीड़े या रोग मदद" : "Crop pest or leaf issue",
+        addcrop: hi ? "फसल जोड़ने में मदद" : "Help me add a crop",
+        howto: hi ? "ऐप कैसे इस्तेमाल करें?" : "How to use this app?"
+    };
+    addAiMessage("user", labels[type], [], false);
+
+    if(type==="problem"){
+        const msg=hi
+            ? "अपनी फसल में क्या दिख रहा है? नीचे से चुनें:"
+            : "What do you see on your crop? Tap one picture below:";
+        addAiMessage("bot", msg, [
+            { label: hi?"🟡 पीले पत्ते":"🟡 Yellow Leaves", action:()=>addAiMessage("bot", buildSymptomReply("yellow")) },
+            { label: hi?"🟤 पत्तों पर धब्बे":"🟤 Leaf Spots", action:()=>addAiMessage("bot", buildSymptomReply("spots")) },
+            { label: hi?"🐛 कीड़े/सुंडी":"🐛 Insects/Worms", action:()=>addAiMessage("bot", buildSymptomReply("insects")) },
+            { label: hi?"🥀 पौधा मुरझाना":"🥀 Wilting", action:()=>addAiMessage("bot", buildSymptomReply("wilt")) },
+            { label: hi?"🍅 फल सड़ना":"🍅 Fruit Rot", action:()=>addAiMessage("bot", buildSymptomReply("rot")) }
+        ]);
+        return;
+    }
+
+    if(type==="addcrop"){
+        const msg=hi
+            ? "आसान तरीका: ऊपर 🎤 'बोलें' दबाएँ और ऐसे बोलें — 'गेहूं 2 एकड़' या 'टमाटर 1 एकड़ दोमट'। या नीचे बटन से फ़ॉर्म खोलें।"
+            : "Easy way: Tap 🎤 'Speak' above and say e.g. 'Wheat 2 acres' or 'Tomato 1 acre loamy', or tap below to open the form.";
+        addAiMessage("bot", msg, [
+            { label: hi?"🎤 बोलकर फसल जोड़ें":"🎤 Speak Crop Details", action:()=>startVoiceQuestion() },
+            { label: hi?"📝 फ़ॉर्म खोलें":"📝 Open Add Crop Form", action:()=>openCropModal() }
+        ]);
+        return;
+    }
+
+    respondLocally(type);
+}
+
+function respondLocally(intentOrText){
+    const hi=aiState.lang==="hi";
+    const text=String(intentOrText).toLowerCase();
+
+    // Check if user wants to add a crop via natural text/voice
+    const parsed=parseCropFromText(text);
+    if(parsed && (text.includes("add")||text.includes("plant")||text.includes("sow")||text.includes("जोड़")||text.includes("लगा")||text.includes("बोया")||text.includes("acre")||text.includes("एकड़"))){
+        aiState.pendingCrop=parsed;
+        const preview=hi
+            ? `क्या मैं यह फसल जोड़ दूँ?\n• फसल: ${parsed.name}\n• क्षेत्र: ${parsed.area || "-"} एकड़\n• मिट्टी: ${parsed.soil || "सामान्य"}\n• तारीख: ${parsed.cultivation}`
+            : `Ready to add this crop?\n• Crop: ${parsed.name}\n• Area: ${parsed.area || "-"} acres\n• Soil: ${parsed.soil || "Not specified"}\n• Date: ${parsed.cultivation}`;
+        addAiMessage("bot", preview, [
+            { label: hi?"✅ हाँ, अभी सेव करें":"✅ Yes, Save Crop Now", action:()=>saveParsedCrop() },
+            { label: hi?"✏️ फ़ॉर्म में बदलें":"✏️ Edit in Form", action:()=>{ openCropModal(); document.getElementById("cropName").value=parsed.name; } }
+        ]);
+        return;
+    }
+
+    // Harvest advice
+    if(intentOrText==="harvest" || text.includes("harvest") || text.includes("कटाई") || text.includes("तोड़")){
+        if(!crops.length){
+            addAiMessage("bot", hi
+                ? "अभी कोई फसल दर्ज नहीं है। पहले अपनी फसल जोड़ें, फिर मैं कटाई की तारीख बताऊँगा।"
+                : "No crops are added yet. Add your crop first and I will calculate your harvest window.", [
+                { label: hi?"＋ फसल जोड़ें":"＋ Add Crop", action:()=>openCropModal() }
+            ]);
+            return;
+        }
+        const lines=crops.map(c=>{
+            const h=getHarvestDate(c);
+            const rem=daysRemaining(h);
+            const guide=(CROP_KNOWLEDGE[c.name] && (hi?CROP_KNOWLEDGE[c.name].hi:CROP_KNOWLEDGE[c.name].en)) || "";
+            return hi
+                ? `• ${c.name}: ${rem>0 ? rem+" दिन बाकी ("+formatDate(h)+")" : "अनुमानित समय पूरा — खेत में जाँच करें"}। ${guide}`
+                : `• ${c.name}: ${rem>0 ? rem+" days left ("+formatDate(h)+")" : "Harvest window reached — check field"}. ${guide}`;
+        });
+        addAiMessage("bot", lines.join("\n"));
+        return;
+    }
+
+    // Spray advice
+    if(intentOrText==="spray" || text.includes("spray") || text.includes("स्प्रे") || text.includes("दवा") || text.includes("phi")){
+        let parts=[];
+        if(latestWeather && latestWeather.current){
+            const rainProb=(latestWeather.daily?.precipitation_probability_max?.[0]) ?? 0;
+            const wind=latestWeather.current.wind_speed_10m ?? 0;
+            if(rainProb>=50 || wind>=18){
+                parts.push(hi
+                    ? `⚠️ आज मौसम स्प्रे के लिए ठीक नहीं है (बारिश ${rainProb}%, हवा ${wind} km/h)। हवा कम होने और सूखे मौसम में ही स्प्रे करें।`
+                    : `⚠️ Weather is not ideal for spraying today (rain chance ${rainProb}%, wind ${wind} km/h). Wait for calm, dry weather.`);
+            }else{
+                parts.push(hi
+                    ? `✅ आज हवा (${wind} km/h) और बारिश (${rainProb}%) स्प्रे के लिए सामान्य हैं। सुबह या शाम स्प्रे करें।`
+                    : `✅ Current wind (${wind} km/h) and rain risk (${rainProb}%) look calm for spraying. Prefer early morning or evening.`);
+            }
+        }else{
+            parts.push(hi ? "मौसम लोड हो रहा है — तेज़ हवा या बारिश से पहले स्प्रे न करें।" : "Weather loading — avoid spraying before rain or in strong wind.");
+        }
+
+        if(sprays.length){
+            const today=new Date(); today.setHours(0,0,0,0);
+            sprays.forEach(s=>{
+                const safe=new Date(s.application); safe.setDate(safe.getDate()+Number(s.phi));
+                const rem=Math.ceil((safe-today)/(1000*60*60*24));
+                parts.push(hi
+                    ? `• ${s.crop} (${s.product}): ${rem>0 ? rem+" दिन कटाई सुरक्षित नहीं ("+formatDate(safe)+" तक रुकें)" : "PHI पूरा हो चुका है"}`
+                    : `• ${s.crop} (${s.product}): ${rem>0 ? "Wait "+rem+" more day(s) until "+formatDate(safe) : "PHI waiting period completed"}.`);
+            });
+        }
+        addAiMessage("bot", parts.join("\n"), [
+            { label: hi?"💊 स्प्रे रिकॉर्ड जोड़ें":"💊 Add Spray Record", action:()=>openSprayModal() }
+        ]);
+        return;
+    }
+
+    // Watering advice
+    if(intentOrText==="water" || text.includes("water") || text.includes("irrigat") || text.includes("सिंचाई") || text.includes("पानी")){
+        if(latestWeather && latestWeather.current){
+            const temp=latestWeather.current.temperature_2m;
+            const hum=latestWeather.current.relative_humidity_2m;
+            const rainProb=(latestWeather.daily?.precipitation_probability_max?.[0]) ?? 0;
+            if(rainProb>=60){
+                addAiMessage("bot", hi
+                    ? `🌧️ आज बारिश की संभावना ${rainProb}% है। अभी सिंचाई रोककर बारिश देखें ताकि पानी बर्बाद न हो।`
+                    : `🌧️ Rain chance today is ${rainProb}%. Hold off on watering and check rainfall first.`);
+            }else if(temp>=34 && hum<45){
+                addAiMessage("bot", hi
+                    ? `☀️ तापमान ज़्यादा (${temp}°C) और हवा सूखी (${hum}%) है। सुबह या शाम हल्की सिंचाई देना अच्छा रहेगा।`
+                    : `☀️ Temperature is warm (${temp}°C) with low humidity (${hum}%). Light irrigation in morning or evening is recommended.`);
+            }else{
+                addAiMessage("bot", hi
+                    ? `💧 तापमान ${temp}°C और नमी ${hum}% है। मिट्टी को 2 इंच गहरा दबाकर देखें — सूखी लगे तभी पानी दें।`
+                    : `💧 Temperature is ${temp}°C with ${hum}% humidity. Check soil 2 inches deep — water only if dry.`);
+            }
+        }else{
+            addAiMessage("bot", hi
+                ? "मिट्टी की ऊपरी 2 इंच जाँचें — सूखी लगे तो सुबह या शाम हल्की सिंचाई दें।"
+                : "Check the top 2 inches of soil — give light watering in morning or evening if dry.");
+        }
+        return;
+    }
+
+    // App guide
+    if(intentOrText==="howto" || text.includes("use") || text.includes("help") || text.includes("कैसे") || text.includes("मदद")){
+        addAiMessage("bot", hi
+            ? "इस ऐप को चलाना बहुत आसान है:\n1️⃣ '＋ Add Crop' दबाकर अपनी फसल जोड़ें (या 🎤 बोलकर जोड़ें)।\n2️⃣ 'मौसम' में अगले 7 दिन का मौसम देखें।\n3️⃣ दवाई छिड़कने के बाद 'स्प्रे रिकॉर्ड' में लिखें ताकि कटाई सुरक्षित रहे।\n4️⃣ कोई भी दिक्कत हो तो यहाँ 🎤 दबाकर पूछें!"
+            : "Using HarvestSafe is very simple:\n1️⃣ Tap '＋ Add Crop' (or speak) to save your crop.\n2️⃣ Check 'Weather' for 7-day rain & temperature.\n3️⃣ Log sprays in 'Spray Records' so harvest stays safe.\n4️⃣ Anytime you have a question, tap 🎤 Speak here!", [
+            { label: hi?"🏠 होम पेज":"🏠 Go to Dashboard", action:()=>showPage("dashboard", document.getElementById("menuDashboard")) },
+            { label: hi?"🌦️ मौसम देखें":"🌦️ Check Weather", action:()=>showPage("weather", document.getElementById("menuWeather")) }
+        ]);
+        return;
+    }
+
+    // Symptom keywords
+    if(text.includes("yellow")||text.includes("पील")) { addAiMessage("bot", buildSymptomReply("yellow")); return; }
+    if(text.includes("spot")||text.includes("धब्ब")||text.includes("blight")) { addAiMessage("bot", buildSymptomReply("spots")); return; }
+    if(text.includes("pest")||text.includes("insect")||text.includes("worm")||text.includes("कीड़")||text.includes("सुंडी")) { addAiMessage("bot", buildSymptomReply("insects")); return; }
+    if(text.includes("wilt")||text.includes("मुरझ")) { addAiMessage("bot", buildSymptomReply("wilt")); return; }
+
+    // Default helpful fallback
+    addAiMessage("bot", hi
+        ? "मैं आपकी फसल, कटाई, सिंचाई, स्प्रे सुरक्षा और रोग के बारे में मदद कर सकता हूँ। कृपया ऊपर दिए किसी चित्र बटन को दबाएँ या साफ़ शब्दों में पूछें।"
+        : "I can help with harvest timing, watering, spray safety, crop pests, and adding crops. Tap one of the big picture buttons above or ask about your crop!", [
+        { label: hi?"🌾 कटाई कब करें?":"🌾 When to harvest?", action:()=>askPreset("harvest") },
+        { label: hi?"🐛 कीड़े/रोग मदद":"🐛 Pest/Leaf Help", action:()=>askPreset("problem") }
+    ]);
+}
+
+async function processUserQuestion(question){
+    const clean=question.trim();
+    if(!clean) return;
+    addAiMessage("user", clean, [], false);
+
+    const apiKey=getGeminiKey();
+    if(!apiKey){
+        respondLocally(clean);
+        return;
+    }
+
+    // Optional live Gemini API call with farm context
+    try{
+        const langHint=aiState.lang==="hi" ? "Reply in very simple everyday Hindi (Devanagari) suitable for a farmer." : "Reply in very simple, clear English suitable for a farmer.";
+        const contextPayload={
+            crops: crops.map(c=>({ name:c.name, cultivation:c.cultivation, durationDays:c.duration, areaAcres:c.area, soil:c.soil })),
+            sprays: sprays,
+            weatherCurrent: latestWeather?.current || null,
+            rainProbNext3Days: latestWeather?.daily?.precipitation_probability_max?.slice(0,3) || null
+        };
+        const prompt=`You are HarvestSafe AI, a friendly, super-simple farming assistant for farmers who may have low literacy or little smartphone experience. ${langHint} Keep answers short (3-5 simple sentences or bullet points). Never invent chemical dosages; tell the farmer to verify product labels or ask their local Krishi Vigyan Kendra. Farm context JSON: ${JSON.stringify(contextPayload)}. Farmer question: ${clean}`;
+
+        const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,{
+            method:"POST",
+            headers:{ "Content-Type":"application/json" },
+            body: JSON.stringify({ contents:[{ parts:[{ text: prompt }] }] })
+        });
+        const data=await res.json();
+        const reply=data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if(reply){
+            addAiMessage("bot", reply);
+            return;
+        }
+    }catch(err){
+        // Fall back seamlessly to local smart engine if offline or invalid key
+    }
+    respondLocally(clean);
+}
+
+function handleAiSubmit(e){
+    e.preventDefault();
+    const input=document.getElementById("aiInput");
+    const q=input.value.trim();
+    if(!q) return;
+    input.value="";
+    processUserQuestion(q);
+}
+
+/* ===============================
+   START
+================================ */
+
+renderAll();
+loadWeather();
+
+</script>
+
+</body>
+</html>
